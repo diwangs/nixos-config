@@ -19,7 +19,7 @@
 # along with kernelPatches.hardened and pkgs/os-specific/linux/kernel/hardened/config.nix.
 # We re-implement them here so the overlay remains self-contained.
 
-# Last updated: 061126
+# Last updated: 211126
 { ... }:
 
 let
@@ -144,20 +144,20 @@ in
   # thunderbolt-dp-tunnel.nix. Drop it once a 7.2.x release includes:
   # https://lore.kernel.org/r/20260823-b4-tbt-fixes-v2-3-26a18a426c9f@kernel.org
   # Regression: https://github.com/torvalds/linux/commit/f5cc545f59699549adbaa4084149f8247865a51d
-  linuxKernel_7_3_1_hardenedOverlay = (
+  linuxKernel_7_3_5_hardenedOverlay = (
     final: prev: {
       linuxKernel = prev.linuxKernel // {
         kernelPatches = prev.linuxKernel.kernelPatches // {
           hardened = (prev.linuxKernel.kernelPatches.hardened or { }) // {
             "7.3" = {
-              version = "7.3.1";
+              version = "7.3.5";
               extra = "-hardened1";
-              sha256 = "0cg25pg7qfbf814ppbpxsx7j4wrngkpr0aiwjsf84kvkjfnmlngs"; # Hash of the pre-patch kernel
-              name = "linux-hardened-7.3.1-hardened1";
+              sha256 = "1409kzrpxs9baxffajhbaczdfygawk2ynqv8wndpn2sgsn1kyacg"; # Hash of the pre-patch kernel
+              name = "linux-hardened-7.3.5-hardened1";
               patch = final.fetchurl {
-                name = "linux-hardened-v7.3.1-hardened1.patch";
-                url = "https://github.com/anthraxx/linux-hardened/releases/download/v7.3.1-hardened1/linux-hardened-v7.3.1-hardened1.patch";
-                sha256 = "1n7azb5ms4yf3pbadq5cd9npg50c4adnxz0xiwka9rnkvxj87767"; # Hash of the patch itself
+                name = "linux-hardened-v7.3.5-hardened1.patch";
+                url = "https://github.com/anthraxx/linux-hardened/releases/download/v7.3.5-hardened1/linux-hardened-v7.3.5-hardened1.patch";
+                sha256 = "0wfj4vbkpapy2n1yznc0wxb2c5w4lsaaqfa3czzzl1ninid3xds2"; # Hash of the patch itself
               };
             };
           };
@@ -181,20 +181,20 @@ in
   );
 
   # Backup: Latest LTS (6.x)
-  linuxKernel_6_18_60_hardenedOverlay = (
+  linuxKernel_6_18_64_hardenedOverlay = (
     final: prev: {
       linuxKernel = prev.linuxKernel // {
         kernelPatches = prev.linuxKernel.kernelPatches // {
           hardened = (prev.linuxKernel.kernelPatches.hardened or { }) // {
             "6.18" = {
-              version = "6.18.60";
+              version = "6.18.64";
               extra = "-hardened1";
-              sha256 = "07k2kpv80q2a038971rn17zqix0yxkka5na4six1l0ncdbpl8brw"; # Hash of the pre-patch kernel
-              name = "linux-hardened-6.18.60-hardened1";
+              sha256 = "0qp5mnx2wkqk14z2n27vavpvglvqd1b72p2cy7k756ak1i8la382"; # Hash of the pre-patch kernel
+              name = "linux-hardened-6.18.64-hardened1";
               patch = final.fetchurl {
-                name = "linux-hardened-v6.18.60-hardened1.patch";
-                url = "https://github.com/anthraxx/linux-hardened/releases/download/v6.18.60-hardened1/linux-hardened-v6.18.60-hardened1.patch";
-                sha256 = "0rz5276q2d290l9rylr34yr42xm7mfn7jn9baj1rf9d8jgbwmd9m"; # Hash of the patch itself
+                name = "linux-hardened-v6.18.64-hardened1.patch";
+                url = "https://github.com/anthraxx/linux-hardened/releases/download/v6.18.64-hardened1/linux-hardened-v6.18.64-hardened1.patch";
+                sha256 = "1nqmlbx2nhf6rk6a6w2l81bnhzkk3h7cq5dn6d3n3g00mrx11h9a"; # Hash of the patch itself
               };
             };
           };

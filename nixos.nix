@@ -33,7 +33,7 @@
 
   nixpkgs.overlays = [
     (import ./package/overlay/kernel/kernel.nix args)
-    .linuxKernel_7_3_1_hardenedOverlay
+    .linuxKernel_7_3_5_hardenedOverlay
 
     # self.inputs.nix-vscode-extensions.overlays.default
     self.inputs.nix-zed-extensions.overlays.default

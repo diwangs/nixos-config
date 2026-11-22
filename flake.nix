@@ -127,6 +127,7 @@
         "claude-science"
         "claude-science-unwrapped"
         "chatgpt"
+        "chatgpt-primary-runtime"
 
         # AppImages
         "trezor-suite"
