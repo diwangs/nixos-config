@@ -47,6 +47,13 @@ in
   # `nobody` inside /nix and compinit flags the /usr/share/zsh paths that
   # targets.genericLinux adds. Drop them before compinit (order 570).
   programs.zsh.initContent = lib.mkOrder 550 ''
+    # Use a UTF-8 locale available to Nix glibc inside the chroot.
+    export LOCALE_ARCHIVE=${pkgs.glibcLocales}/lib/locale/locale-archive
+    export LC_ALL=en_US.UTF-8
+
+    # Expose kitty terminfo to ZLE and retain ncurses default search paths.
+    export TERMINFO_DIRS="${pkgs.kitty.terminfo}/share/terminfo:''${TERMINFO_DIRS:-}:"
+
     fpath=(''${fpath:#/usr/share/zsh/*})
   '';
 
