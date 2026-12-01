@@ -234,13 +234,13 @@ in
       sandbox_mode = "danger-full-access";
       approval_policy = "never"; # was "on-request"
       # approvals_reviewer = "auto_review";
-      model = "gpt-6.1-sol";
+      model = "gpt-6.2-sol";
       model_reasoning_effort = "medium";
       tui.status_line = [
         "model-with-reasoning"
         "current-dir"
         "context-used"
-        "five-hour-limit"
+        "weekly-limit"
       ];
       hooks.PreToolUse = [
         {
@@ -264,11 +264,6 @@ in
       ];
     };
     context = ''
-      # Sandbox
-      - Bash hooks provide Bubblewrap user/PID/IPC namespaces, minimal /dev, and fresh /proc, including in full access mode
-      - Landstrip restricts filesystem access and allowlists AF_UNIX socket paths
-      - Landstrip leaves AF_INET and AF_INET6 sockets unrestricted
-
       # Software in Nix Environment
       - Python is available via `uv` (e.g., `uv run`)
       - Node is available via `fnm` (e.g., `fnm exec --using=26`)
@@ -279,7 +274,7 @@ in
       bedrock = {
         model_provider = "amazon-bedrock";
         model_providers.amazon-bedrock.aws.region = "us-east-1";
-        model = "openai.gpt-6.1-sol"; # openai prefix
+        model = "openai.gpt-6.2-sol"; # openai prefix
       };
 
       # Opt-in access to the Docker-compatible rootless Podman API.
