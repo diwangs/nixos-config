@@ -23,7 +23,6 @@
     ./aspect/network.nix
     ./aspect/power.nix
     ./aspect/desktop.nix
-    ./aspect/virtualisation.nix
     ./aspect/yubikey.nix
 
     ./package/nixos.nix

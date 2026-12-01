@@ -15,6 +15,7 @@
     ./aspect/user.nix
     ./aspect/secret.nix
     ./aspect/shell.nix
+    ./aspect/virtualisation.nix
 
     ./package/nixos.headless.nix
   ];
