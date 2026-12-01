@@ -6,11 +6,7 @@ let
 in
 {
   landstrip = upstreamLandstrip.overrideAttrs (old: {
-    # Downstream policy extension: permit every AF_INET/AF_INET6 socket while
-    # retaining AF_UNIX pathname mediation. The patch header documents what it
-    # touches and why it stays downstream.
     patches = (old.patches or [ ]) ++ [
-      ./allow-all-inet-sockets.patch
       # Bug fix: brokered unix bind leaked `/proc/self/fd/N/...` into
       # getsockname(2), breaking go-plugin (Terraform providers).
       ./unix-bind-real-path.patch

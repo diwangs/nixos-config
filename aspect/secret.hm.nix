@@ -35,11 +35,9 @@ rec {
     already covered by UNIX permissions (e.g., root-owned files, nix store).
   */
   _module.args.landstripPolicyBase = {
-    # Keep Internet sockets unrestricted while retaining path mediation for
-    # AF_UNIX. Unlike allowNetwork, allowAllInetSockets does not bypass the
-    # Unix-socket allowlist.
+    # Allow IP networking while retaining the Unix socket allowlist.
     network = {
-      allowNetwork = false; # Disable master override
+      allowNetwork = true;
       # AF_UNIX
       allowAllUnixSockets = false;
       allowUnixSockets = [
@@ -47,9 +45,6 @@ rec {
         "/run/user/${toString config.home.uid}/agent-browser/"
         "/tmp/" # Temporary UNIX sockets (e.g., Chrome)
       ];
-      # AF_INET and AF_INET6, including TCP and UDP.
-      allowAllInetSockets = true;
-      allowLocalBinding = true;
     };
     filesystem = {
       /*

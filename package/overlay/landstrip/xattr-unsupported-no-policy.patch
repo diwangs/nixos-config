@@ -12,10 +12,10 @@ miss: return `Ok(None)` for those errnos. Every other error still fails closed.
 Candidate for upstream as a bug fix. See package/overlay/landstrip/overlay.nix.
 
 diff --git a/packages/landstrip/src/config.rs b/packages/landstrip/src/config.rs
-index 4d7643b..e9af815 100644
+index 18f210d..820948e 100644
 --- a/packages/landstrip/src/config.rs
 +++ b/packages/landstrip/src/config.rs
-@@ -288,6 +288,14 @@ fn read_policy_bytes(path: &Path) -> Result<Option<Vec<u8>>> {
+@@ -290,6 +290,14 @@ fn read_policy_bytes(path: &Path) -> Result<Option<Vec<u8>>> {
      match xattr::get_deref(path, EXECUTABLE_POLICY_XATTR) {
          Ok(bytes) => Ok(bytes),
          Err(source) if source.kind() == io::ErrorKind::NotFound => Ok(None),

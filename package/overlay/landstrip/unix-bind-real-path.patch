@@ -18,11 +18,13 @@ Candidate for upstream as a bug fix. See package/overlay/landstrip/overlay.nix.
 Rebased for 0.20.26: the bind rewrite moved into UnixSocketOp::handle, the
 target root is now TargetFilesystem::root, and Anchor lives in procfs.rs.
 
-diff --git a/packages/landstrip/src/platform/linux/seccomp/network.rs b/packages/landstrip/src/platform/linux/seccomp/network.rs
-index 2c030aa..bf30a92 100644
---- a/packages/landstrip/src/platform/linux/seccomp/network.rs
-+++ b/packages/landstrip/src/platform/linux/seccomp/network.rs
-@@ -5,16 +5,19 @@ use super::error::{BrokerError, SysResult};
+Rebased for 0.22.7: the broker moved to platform/linux/container/network.rs.
+
+diff --git a/packages/landstrip/src/platform/linux/container/network.rs b/packages/landstrip/src/platform/linux/container/network.rs
+index 0f8bb7d..d72dee9 100644
+--- a/packages/landstrip/src/platform/linux/container/network.rs
++++ b/packages/landstrip/src/platform/linux/container/network.rs
+@@ -5,17 +5,20 @@ use super::error::{BrokerError, SysResult};
  use super::grant::{Grant, SessionBusGrant, SocketAddrCall, SocketGrant};
  use super::notify::NotificationResult;
  use super::process::{MissingTarget, TargetProcess};
@@ -33,6 +35,7 @@ index 2c030aa..bf30a92 100644
  use crate::trap::NetworkOperation;
 +use nix::sys::stat::fstat;
  use socket2::SockRef;
+ use std::collections::HashSet;
  use std::ffi::OsStr;
 +use std::fs;
  use std::mem;
@@ -41,10 +44,10 @@ index 2c030aa..bf30a92 100644
  use std::os::unix::ffi::OsStrExt;
 +use std::os::unix::fs::MetadataExt;
  use std::path::{Path, PathBuf};
- #[derive(Debug)]
- pub(super) struct TargetSocket {
-@@ -493,8 +496,8 @@ impl UnixSocketOp {
-                 socket.rewrite_unix_path(&ProcFd::new(object.as_fd()).proc_path())?;
+ 
+ const USER_MSGHDR_BYTES: usize = 56;
+@@ -381,8 +384,8 @@ impl UnixSocketOp<'_> {
+                 socket.rewrite_unix_path(ProcFd::new(object.as_fd()).proc_path().as_path())?;
              }
              Self::Bind => {
 -                let broker_path = anchor.path()?;
@@ -53,8 +56,8 @@ index 2c030aa..bf30a92 100644
 +                socket.rewrite_unix_path(&broker_path)?;
              }
          }
-         let grant = SocketGrant::new(socket.sock, socket.addr, self.call(), Some(anchor));
-@@ -557,6 +560,39 @@ impl UnixSocketOp {
+         let grant = SocketGrant::new(socket.sock, socket.addr, self.call(), Some(anchor), None);
+@@ -446,6 +449,39 @@ impl UnixSocketOp<'_> {
      }
  }
  
@@ -91,6 +94,6 @@ index 2c030aa..bf30a92 100644
 +    stat.st_dev == right.dev() && stat.st_ino == right.ino()
 +}
 +
- impl SockAddrFamily {
-     fn parse_ip(addr: &[u8], domain: i32) -> SysResult<SocketAddr> {
-         match (domain, i32::from(Self::try_from(addr)?)) {
+ pub(crate) struct NetBroker;
+ 
+ impl NetBroker {
