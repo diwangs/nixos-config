@@ -59,6 +59,10 @@ upstream.overrideAttrs (oldAttrs: {
     fi
     sed -i '/HERMES_DESKTOP_HERMES/d' "$launcher"
 
+    # Electron uses desktopName to associate its window with the GNOME launcher.
+    sed -i '1a\  "desktopName": "com.nousresearch.hermes.desktop",' \
+      "$out/share/hermes-desktop/package.json"
+
     if grep -R -F -q -- ${lib.escapeShellArg (toString hermes-placeholder)} "$out"; then
       echo "The desktop output still refers to the Hermes Agent placeholder." >&2
       exit 1
