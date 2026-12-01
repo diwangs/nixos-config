@@ -7,6 +7,7 @@
   config,
   pkgs,
   lib,
+  agentLandstripBackend,
   landstripPolicyBase, # shared sandbox policy, defined in aspect/secret.hm.nix
   landstripPolicyFile, # landstripPolicyBase materialized to JSON, also from aspect/secret.hm.nix
   mkAgentBashLandstripHook, # shared hook builder, also from aspect/secret.hm.nix
@@ -50,7 +51,7 @@ let
           (mkAgentBashLandstripHook {
             inherit policyFile;
             scriptName = "claude-bash-landstrip-${name}-wrap";
-            statusMessage = "Entering Bubblewrap and Landstrip sandbox";
+            statusMessage = "Entering Landstrip sandbox";
           }).hooks
         ).command
       )
@@ -229,7 +230,7 @@ in
           AWS_BEARER_TOKEN_BEDROCK = "exclude";
         };
       };
-      # Bash hooks enforce Bubblewrap and Landstrip independently of Codex's
+      # Bash hooks enforce the configured sandbox independently of Codex's
       # sandbox mode, including full access. Native apply_patch is blocked below.
       sandbox_mode = "danger-full-access";
       approval_policy = "never"; # was "on-request"
@@ -259,7 +260,7 @@ in
         (mkAgentBashLandstripHook {
           policyFile = landstripPolicyFile;
           scriptName = "codex-bash-landstrip-wrap";
-          statusMessage = "Entering Bubblewrap and Landstrip sandbox";
+          statusMessage = "Entering Landstrip sandbox";
         })
       ];
     };
@@ -288,7 +289,7 @@ in
             (mkAgentBashLandstripHook {
               policyFile = dockerLandstripPolicyFile;
               scriptName = "codex-bash-landstrip-docker-wrap";
-              statusMessage = "Entering Docker-capable Bubblewrap and Landstrip sandbox";
+              statusMessage = "Entering Docker-capable Landstrip sandbox";
             })
           ];
         };
@@ -406,7 +407,7 @@ in
                 esac
               ''}";
               timeout = 10;
-              statusMessage = "Entering Bubblewrap and Landstrip sandbox";
+              statusMessage = "Entering Landstrip sandbox";
             }
           ];
         }

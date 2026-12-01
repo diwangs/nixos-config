@@ -22,6 +22,8 @@
 # doesn't use it), and no kvm-group membership (the device is already world-
 # accessible; revisit if udev perms are ever tightened).
 { ... }: {
+  home-manager.users.diwangs._module.args.agentLandstripBackend = "machine";
+
   # vhost_vsock backs /dev/vhost-vsock (host<->guest sockets); the device node
   # exists but the module is unloaded by default. Load it at boot so the app's
   # vsock gate passes. (kvm_amd is already autoloaded by the CPU microcode/KVM
