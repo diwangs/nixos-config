@@ -139,7 +139,10 @@ rec {
         "${config.home.homeDirectory}/Codes"
         "."
       ]
-      ++ lib.optional machine "/dev/ptmx";
+      ++ lib.optionals machine [
+        "/dev/ptmx"
+        "/dev/tty" # Bash opens the controlling terminal read-write.
+      ];
       denyWrite = [
         # Agent local settings (may disable sandbox next session)
         ".claude/settings.json"

@@ -7,7 +7,6 @@
   config,
   pkgs,
   lib,
-  agentLandstripBackend,
   landstripPolicyBase, # shared sandbox policy, defined in aspect/secret.hm.nix
   landstripPolicyFile, # landstripPolicyBase materialized to JSON, also from aspect/secret.hm.nix
   mkAgentBashLandstripHook, # shared hook builder, also from aspect/secret.hm.nix
