@@ -333,11 +333,6 @@ in
     mutableSettings = true;
     context = ''
       @~/.codex/AGENTS.md
-
-      # Tools
-      Only Bash, Agent, TaskStop, ToolSearch, AskUserQuestion, and ExitPlanMode
-      are permitted. Use shell commands for reading, searching, editing, and
-      other operations; all other tools are blocked.
     '';
     settings = {
       permissions.defaultMode = "bypassPermissions";
@@ -354,16 +349,19 @@ in
         CLAUDE_BASH_NO_LOGIN = "1";
       };
 
-      # Deny every other tool except AskUserQuestion and ExitPlanMode (no side
-      # effects outside the sandbox), TaskStop (only stops background tasks),
-      # ToolSearch (only loads tool schemas; loaded tools still hit this hook) and
-      # Agent (subagent tool calls pass through this same hook), including MCP
-      # and newly introduced tools. ArtifactComments only exchanges text. Skill
-      # only loads instructions (forked skills run as subagents, hooked as above).
-      # WebSearch runs server-side and only returns results as text.
-      # Artifact and ArtifactData are allowed unless they read local files
-      # (`file_path`) into a shared database or write downloads to an arbitrary
-      # local path (`out_dir`); both would bypass the Landstrip policy.
+      # Deny tools that touch the local filesystem or run processes from Claude
+      # Code's own (unsandboxed) process, so they bypass the Landstrip policy:
+      # file tools, PowerShell (only `^Bash$` is wrapped), LSP and plugin
+      # installs (spawn servers), REPL/Workflow (script runtimes), worktree
+      # tools (run git natively, can delete directories), DesignSync,
+      # SendUserFile and ShareOnboardingGuide (upload local files), and the
+      # internal Config/memory tools. Monitor is denied unless it only opens a
+      # WebSocket: a `^Bash$` hook fires for its commands, but its
+      # `updatedInput` (the Landstrip wrap) is ignored. Artifact and ArtifactData
+      # are denied when they read local files (`file_path`, `file_paths`,
+      # `files`) or write to a local path (`out_dir`).
+      # Every other tool, including MCP and newly introduced tools, is allowed;
+      # MCP tools are still to be reviewed. Malformed input fails closed.
       # PreToolUse decisions also apply in bypassPermissions mode.
       hooks.PreToolUse = [
         {
@@ -371,15 +369,22 @@ in
           hooks = [
             {
               type = "command";
-              command = "${pkgs.writeShellScript "claude-non-bash-block" ''
-                if ${lib.getExe pkgs.jq} -e '
-                  (.tool_name | IN("Bash", "Agent", "TaskStop", "ToolSearch", "AskUserQuestion", "ExitPlanMode", "ArtifactComments", "Skill", "WebSearch"))
-                  or (.tool_name == "Artifact" and (.tool_input | has("out_dir") | not))
-                  or (.tool_name == "ArtifactData" and (.tool_input | (has("out_dir") or has("file_path") or any(.writes[]?; has("file_path"))) | not))
-                ' >/dev/null 2>&1; then
-                  exit 0
-                fi
-                printf '%s\n' '{"hookSpecificOutput":{"hookEventName":"PreToolUse","permissionDecision":"deny","permissionDecisionReason":"Tool disabled, bypasses sandbox or includes `out_dir` or `file_path`. Strip them or retry through Bash, has sandbox hook."}}'
+              command = "${pkgs.writeShellScript "claude-sandbox-bypass-block" ''
+                ${lib.getExe pkgs.jq} -e '
+                  .tool_name as $t | .tool_input as $i
+                  | ($t | IN(
+                      "Read", "Write", "Edit", "MultiEdit", "NotebookEdit", "Glob", "Grep",
+                      "PowerShell", "LSP", "REPL", "Workflow", "EnterWorktree", "ExitWorktree",
+                      "DesignSync", "SendUserFile", "ShareOnboardingGuide", "SuggestPluginInstall",
+                      "Config", "memory_write", "memory_list"))
+                    or ($t == "Monitor" and ($i | has("command") or (has("ws") | not)))
+                    or ($t == "Artifact" and ($i | has("out_dir") or has("file_path") or has("file_paths") or has("files")))
+                    or ($t == "ArtifactData" and ($i | has("out_dir") or has("file_path") or any(.writes[]?; has("file_path"))))
+                ' >/dev/null 2>&1
+                # jq -e exits 1 only when the expression is false; anything else
+                # (match, or a parse error) denies.
+                [ "$?" -eq 1 ] && exit 0
+                printf '%s\n' '{"hookSpecificOutput":{"hookEventName":"PreToolUse","permissionDecision":"deny","permissionDecisionReason":"Tool disabled, bypasses sandbox or includes `out_dir`, `file_path`, `file_paths` or `files`. Strip them or retry through Bash, has sandbox hook."}}'
               ''}";
               timeout = 10;
             }
