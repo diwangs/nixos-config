@@ -1,0 +1,12 @@
+--- a/packages/landstrip/src/platform/linux/kvm/machine/x86_64.rs
++++ b/packages/landstrip/src/platform/linux/kvm/machine/x86_64.rs
+@@ -1213,6 +1213,9 @@
+         sregs.gs.selector = 0;
+         sregs.ss = sregs.ds;
+         sregs.tr = Self::segment(TSS_SELECTOR, SEGMENT_TYPE_BUSY_TSS, 0, false);
++        // A 64-bit TSS is a system segment with the D/B bit clear.
++        sregs.tr.s = 0;
++        sregs.tr.db = 0;
+         sregs.tr.base = TSS_POOL + (vcpu_id % TSS_SLOTS) * TSS_SLOT_BYTES;
+         sregs.tr.limit = u32::from(TSS_LIMIT);
+         sregs.tr.g = 0;
