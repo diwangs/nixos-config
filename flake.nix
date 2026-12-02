@@ -48,12 +48,6 @@
     # Flatpak
     nix-flatpak.url = "https://flakehub.com/f/gmodena/nix-flatpak/*";
 
-    # nix-vscode-extensions
-    # nix-vscode-extensions = {
-    #   url = "github:nix-community/nix-vscode-extensions/master";
-    #   inputs.nixpkgs.follows = "home-manager"; # vscode is defined by hm
-    # };
-
     # nix-zed-extensions: Nix-built (not auto-downloaded) Zed extensions
     nix-zed-extensions = {
       url = "github:DuskSystems/nix-zed-extensions";
@@ -67,8 +61,9 @@
     };
 
     # Official Hermes Desktop package.
+    # Update with package/overlay/hermes-desktop/update.sh.
     hermes-agent = {
-      url = "github:NousResearch/hermes-agent/v0.23.1";
+      url = "github:NousResearch/hermes-agent/v0.23.6";
       inputs.nixpkgs.follows = "nixpkgs";
       inputs.home-manager.follows = "home-manager";
     };
