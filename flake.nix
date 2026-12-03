@@ -117,12 +117,16 @@
       # laptop nixosConfiguration and the devbox homeConfigurations)
       allowedUnfree = [
         "codeql"
+
+        "chatgpt"
+        "chatgpt-primary-runtime"
+
         "claude-code"
         "claude-desktop"
         "claude-science"
         "claude-science-unwrapped"
-        "chatgpt"
-        "chatgpt-primary-runtime"
+
+        "antigravity-cli"
 
         # AppImages
         "trezor-suite"

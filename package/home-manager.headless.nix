@@ -10,6 +10,7 @@
   landstripPolicyBase, # shared sandbox policy, defined in aspect/secret.hm.nix
   landstripPolicyFile, # landstripPolicyBase materialized to JSON, also from aspect/secret.hm.nix
   mkAgentBashLandstripHook, # shared hook builder, also from aspect/secret.hm.nix
+  mkAgentLandstripRunner, # shared runner, also from aspect/secret.hm.nix
   ...
 }:
 let
@@ -177,6 +178,14 @@ in
           type = "custom";
           command = lib.getExe pkgs.claude-agent-acp;
           env.CLAUDE_CODE_EXECUTABLE = lib.getExe pkgs.claude-code;
+        };
+        "antigravity-acp" = {
+          type = "custom";
+          command = lib.getExe config.programs.antigravity-cli.package;
+          args = [
+            "acp"
+            "--dangerously-skip-permissions"
+          ];
         };
       };
       languages.Nix.language_servers = [
@@ -419,20 +428,162 @@ in
     };
   };
 
-  # Select a profile at launch: claude --settings ~/.claude/profiles/docker.json
-  home.file =
-    lib.mapAttrs' (
-      name: source:
-      lib.nameValuePair ".claude/profiles/${name}.json" {
-        inherit source;
-      }
-    ) claudeProfileFiles
-    # Upstream links Codex profiles read-only from the store even with
-    # mutableSettings, so `codex --profile <name>` cannot persist its writes.
-    # Unlink them here; codexMutableProfiles merges them into writable files.
-    // lib.optionalAttrs config.programs.codex.mutableSettings (
-      lib.mapAttrs' (
-        name: _: lib.nameValuePair ".codex/${name}.config.toml" { enable = false; }
-      ) config.programs.codex.profiles
-    );
+  # CLI Agent: Antigravity
+  programs.antigravity-cli = {
+    enable = true;
+    mutableSettings = true;
+    # Landstrip provides terminal isolation. Auto mode enables a second sandbox
+    # that can prevent Landstrip from starting.
+    settings = {
+      agentMode = "";
+      enableTerminalSandbox = false;
+      toolPermission = "always-proceed";
+    };
+  };
+
+  imports = [
+    {
+      # Upstream links Codex profiles read-only from the store even with
+      # mutableSettings, so `codex --profile <name>` cannot persist its writes.
+      # Unlink them here; codexMutableProfiles merges them into writable files.
+      home.file = lib.optionalAttrs config.programs.codex.mutableSettings (
+        lib.mapAttrs' (
+          name: _: lib.nameValuePair ".codex/${name}.config.toml" { enable = false; }
+        ) config.programs.codex.profiles
+      );
+    }
+    {
+      # Select a profile at launch: claude --settings ~/.claude/profiles/docker.json
+      home.file = lib.mapAttrs' (
+        name: source:
+        lib.nameValuePair ".claude/profiles/${name}.json" {
+          inherit source;
+        }
+      ) claudeProfileFiles;
+    }
+    {
+      home.file.".gemini/config/hooks.json".source =
+        (pkgs.formats.json { }).generate "antigravity-hooks.json"
+          {
+            landstrip.PreToolUse = [
+              {
+                # Include legacy tool names exposed by older Antigravity clients,
+                # plus native script/notebook/worktree-free tools outside run_command.
+                matcher = "^(${
+                  lib.concatStringsSep "|" [
+                    "apply_patch"
+                    "read_file"
+                    "write_file"
+                    "edit_file"
+                    "delete_file"
+                    "delete_directory"
+                    "move"
+                    "file_change"
+                    "write_blob"
+                    "code_action"
+                    "propose_code"
+                    "view_file"
+                    "view_file_outline"
+                    "view_code_item"
+                    "view_content_chunk"
+                    "write_to_file"
+                    "replace_file_content"
+                    "multi_replace_file_content"
+                    "list_dir"
+                    "list_directory"
+                    "find_by_name"
+                    "find"
+                    "find_all_references"
+                    "grep_search"
+                    "code_search"
+                    "search_in_file"
+                    "read_notebook"
+                    "edit_notebook"
+                    "notebook_edit"
+                    "execute_notebook"
+                    "shell_exec"
+                    "send_command_input"
+                    "read_terminal"
+                    "command_status"
+                    "restart_dev_server"
+                    "compile"
+                    "compile_applet"
+                    "install_applet_dependencies"
+                    "install_applet_package"
+                    "lint_applet"
+                    "lint_diff"
+                    "blaze_build_targets"
+                    "blaze_test_targets"
+                    "build_cleaner"
+                    "run_extension_code"
+                    "run_workflow"
+                    "generate_image"
+                    "git_commit"
+                    "clipboard"
+                  ]
+                })$";
+                hooks = [
+                  {
+                    type = "command";
+                    command = "${pkgs.writeShellScript "antigravity-landstrip-block" ''
+                      printf '%s\n' '{"decision":"deny","reason":"This tool bypasses Landstrip. Retry through run_command."}'
+                    ''}";
+                    timeout = 10;
+                  }
+                ];
+              }
+              {
+                # Block branch/share workspace modes that invoke git/copy outside Landstrip.
+                matcher = "^(invoke_subagent|swarm)$";
+                hooks = [
+                  {
+                    type = "command";
+                    command = "${pkgs.writeShellScript "antigravity-landstrip-worktree-block" ''
+                      if ${lib.getExe pkgs.jq} -ecs '
+                        length == 1
+                        and (.[0].toolCall.name | IN("invoke_subagent", "swarm"))
+                        and (.[0].toolCall.args | type) == "object"
+                        and ((.[0].toolCall.args.Workspace // .[0].toolCall.args.workspace // "inherit") | IN("inherit", ""))
+                      ' >/dev/null 2>&1; then
+                        printf '%s\n' '{"decision":"allow"}'
+                      else
+                        printf '%s\n' '{"decision":"deny","reason":"Non-inherit workspace modes (branch/share) bypass Landstrip. Use workspace=\"inherit\"."}'
+                      fi
+                    ''}";
+                    timeout = 10;
+                  }
+                ];
+              }
+              {
+                matcher = "^run_command$";
+                hooks = [
+                  {
+                    type = "command";
+                    command = "${pkgs.writeShellScript "antigravity-landstrip-wrap" ''
+                      if result="$(${lib.getExe pkgs.jq} -ecs \
+                        --arg prefix ${lib.escapeShellArg "${mkAgentLandstripRunner landstripPolicyFile} ${pkgs.bashInteractive}/bin/bash -c "} \
+                        '
+                          if length == 1 and .[0].toolCall.name == "run_command"
+                          then .[0].toolCall.args.CommandLine
+                          else null
+                          end
+                          | if type == "string" and length > 0 and (explode | index(0)) == null
+                            then {decision: "allow", overwrite: {CommandLine: ($prefix + @sh)}}
+                            else error("invalid run_command input")
+                            end
+                        ' 2>/dev/null)"
+                      then
+                        printf '%s\n' "$result"
+                      else
+                        printf '%s\n' '{"decision":"deny","reason":"Landstrip could not wrap this command."}'
+                      fi
+                    ''}";
+                    timeout = 10;
+                  }
+                ];
+              }
+            ];
+          };
+    }
+  ];
 }

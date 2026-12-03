@@ -13,8 +13,8 @@ rec {
   /*
     landstrip sandbox policy for CLI agent bash tool
 
-    This replaces Claude Code's built-in bubblewrap sandbox. Both agents' Bash
-    hooks select the Landstrip backend from the host configuration.
+    The agents' shell hooks select the Landstrip backend from the host
+    configuration.
     Landlock-based filesystem policy has the following advantages over bind-mount path masking:
     - Does not require creation of empty files or device nodes to satisfy
       bind-mount requirement. Claude Code is bad at cleaning up after itself.
@@ -147,20 +147,69 @@ rec {
         # Agent local settings (may disable sandbox next session)
         ".claude/settings.json"
         ".claude/settings.local.json"
+        "${config.home.homeDirectory}/.gemini/config/hooks.json"
+        "${config.home.homeDirectory}/.gemini/config/plugins.json"
+        "${config.home.homeDirectory}/.gemini/config/skills.json"
+        "${config.home.homeDirectory}/.gemini/antigravity-cli/settings.json"
 
         # rc-style script (except shell since they source from nix store)
         "**/.git/commondir" # CVE-2026-?
         # "**/.envrc"
-      ];
+      ]
+      ++
+        lib.concatMap
+          (dir: [
+            "**/${dir}/hooks.json"
+            "**/${dir}/plugins.json"
+            "**/${dir}/skills.json"
+            "**/${dir}/plugins/**/hooks.json"
+          ])
+          [
+            ".agents"
+            ".agent"
+            "_agents"
+            "_agent"
+          ];
     };
   };
 
-  # Materialized policy shared by agent Bash-tool wrappers (Codex, Claude
-  # Code). Generated here, next to the base policy, so it stays a single
-  # unmodified file rather than something each consumer re-derives.
+  # Materialized policy shared by agent shell-tool wrappers.
   _module.args.landstripPolicyFile =
     (pkgs.formats.json { }).generate "agent-landstrip-policy.json"
       _module.args.landstripPolicyBase;
+
+  # Keep the policy in a file so wrapped commands retain their original stdin.
+  _module.args.mkAgentLandstripRunner =
+    policyFile:
+    pkgs.writeShellScript "agent-landstrip-run" ''
+      if [ "$#" -eq 0 ]; then
+        printf '%s\n' "landstrip runner: missing command" >&2
+        exit 64
+      fi
+
+      ${
+        if machine then
+          ''
+            exec ${lib.getExe pkgs.landstrip} run --backend machine -p ${policyFile} -- "$@"
+          ''
+        else
+          ''
+            # Delegate ordinary file access to Landstrip. Mount the minimal
+            # /dev and fresh /proc after the root bind, restoring only host
+            # shared memory beneath /dev.
+            exec ${lib.getExe pkgs.bubblewrap} \
+              --new-session --die-with-parent \
+              --unshare-user --unshare-pid --unshare-ipc \
+              --bind / / \
+              --dev /dev \
+              --bind-try /dev/shm /dev/shm \
+              --proc /proc \
+              --cap-drop ALL \
+              -- ${lib.getExe pkgs.landstrip} run --backend container -p ${policyFile} -- \
+              ${lib.getExe pkgs.tini} -s -- "$@"
+          ''
+      }
+    '';
 
   # Bash hook shared by Codex, Claude Code, and opt-in profiles. Keep it beside the
   # Landstrip policy inputs it wraps so consumers only provide the selected
@@ -183,39 +232,7 @@ rec {
             }
 
             result="$(${lib.getExe pkgs.jq} -c \
-              --arg prefix ${lib.escapeShellArg "${
-                # Use a policy file rather than Landstrip's policy-on-stdin mode so
-                # wrapped commands (notably apply_patch) retain their original stdin.
-                pkgs.writeShellScript "agent-landstrip-run" ''
-                  if [ "$#" -eq 0 ]; then
-                    printf '%s\n' "landstrip runner: missing command" >&2
-                    exit 64
-                  fi
-
-                  ${
-                    if machine then
-                      ''
-                        exec ${lib.getExe pkgs.landstrip} run --backend machine -p ${policyFile} -- "$@"
-                      ''
-                    else
-                      ''
-                        # Delegate ordinary file access to Landstrip. Mount the minimal
-                        # /dev and fresh /proc after the root bind, restoring only host
-                        # shared memory beneath /dev.
-                        exec ${lib.getExe pkgs.bubblewrap} \
-                          --new-session --die-with-parent \
-                          --unshare-user --unshare-pid --unshare-ipc \
-                          --bind / / \
-                          --dev /dev \
-                          --bind-try /dev/shm /dev/shm \
-                          --proc /proc \
-                          --cap-drop ALL \
-                          -- ${lib.getExe pkgs.landstrip} run --backend container -p ${policyFile} -- \
-                          ${lib.getExe pkgs.tini} -s -- "$@"
-                      ''
-                  }
-                ''
-              } ${pkgs.bashInteractive}/bin/bash -c "} \
+              --arg prefix ${lib.escapeShellArg "${_module.args.mkAgentLandstripRunner policyFile} ${pkgs.bashInteractive}/bin/bash -c "} \
               'if (.tool_input | type) != "object" or (.tool_input.command | type) != "string" or .tool_input.command == "" then error("invalid Bash tool input") else .tool_input as $ti | { hookSpecificOutput: { hookEventName: "PreToolUse", permissionDecision: "allow", updatedInput: ($ti + { command: ($prefix + ($ti.command | @sh)) }) } } end' \
               2>/dev/null)" || deny
             [ -n "$result" ] || deny
