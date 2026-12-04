@@ -325,11 +325,11 @@
     },
     "os-secret": {
       "locked": {
-        "lastModified": 1794606883,
-        "narHash": "sha256-06sORx23LgthawnoN018SYtv9A+Rg2oZjo4ktxwVTiA=",
+        "lastModified": 1796371514,
+        "narHash": "sha256-s+J6MQVwuFh68ZxsAooZBOopSUZn4XaN0krjnG0EY7M=",
         "ref": "refs/heads/main",
-        "rev": "4edf0e27f4ed0698400d758a61b41fbb68d12a5a",
-        "revCount": 44,
+        "rev": "5348fcfa56aa4fef5f926f636b85bd32f859b120",
+        "revCount": 45,
         "type": "git",
         "url": "ssh://git@github.com/diwangs/os-secret.git"
       },
