@@ -112,31 +112,27 @@
           width = 80;
         };
       };
-
-      # Self-defined args to pass allowed unfree packages (shared by the
-      # laptop nixosConfiguration and the devbox homeConfigurations)
-      allowedUnfree = [
-        "codeql"
-
-        "chatgpt"
-        "chatgpt-primary-runtime"
-
-        "claude-code"
-        "claude-desktop"
-        "claude-science"
-        "claude-science-unwrapped"
-
-        "antigravity-cli"
-
-        # AppImages
-        "trezor-suite"
-        "wootility"
-      ];
     in
     {
       formatter.${system} = treefmtEval.config.build.wrapper;
       checks.${system} = {
         nixfmt = treefmtEval.config.build.check self;
+      };
+
+      nixosModules.unfree = {
+        nixpkgs.config.allowUnfreePackages = [
+          "antigravity-cli"
+          "chatgpt"
+          "chatgpt-primary-runtime"
+          "claude-code"
+          "claude-desktop"
+          "claude-science"
+          "claude-science-unwrapped"
+
+          # AppImages
+          "trezor-suite"
+          "wootility"
+        ];
       };
 
       # `paladin-iii`: bare-metal laptop
@@ -154,18 +150,10 @@
           inherit impermanence;
           inherit nixos-hardware;
           inherit nix-flatpak;
-          inherit allowedUnfree;
 
-          # Modify `allowUnfreePredicate` of `pkgs-stable`
-          # We don't similarly modify `pkgs` here to retain the ability of
-          # setting `nixpkgs.overlays` on modules. Instead, set any overlays and
-          # config on ./nixos.nix.
           pkgs-stable = import nixpkgs-stable {
             inherit system;
-            config.allowUnfreePredicate =
-              pkg:
-              (builtins.elem (nixpkgs-stable.lib.getName pkg) allowedUnfree # rec
-              );
+            config.allowUnfreePackages = [ "codeql" ];
           };
 
           # NOTE: each user in home-manager has its own `nixpkgs` instance, but
@@ -173,6 +161,7 @@
           # even if it is used on home-manager, for consistency.
         };
         modules = [
+          self.nixosModules.unfree
           ./nixos.nix # Portable configs
           ./host/paladin-iii.nix # Host-specific config (not portable)
 
@@ -206,13 +195,13 @@
           inherit
             disko
             impermanence
-            allowedUnfree
             os-secret
             agenix
             lanzaboote
             ;
         };
         modules = [
+          self.nixosModules.unfree
           ./nixos.headless.nix
           ./host/sentinel-netx5.nix
           home-manager.nixosModules.home-manager
@@ -224,7 +213,6 @@
               inherit
                 agenix
                 os-secret
-                allowedUnfree
                 self
                 ;
             };
@@ -244,22 +232,19 @@
       # Adding a host = one entry below plus its host module.
       homeConfigurations =
         let
-          # Standalone HM has no NixOS `pkgs` to share, so mirror the overlay
-          # and unfree list that nixos.headless.nix sets on NixOS hosts.
+          # Standalone Home Manager uses its own package set.
           pkgs = import nixpkgs {
             inherit system;
             overlays = [
               (import ./package/overlay/landstrip/overlay.nix)
             ];
-            config.allowUnfreePredicate =
-              pkg: builtins.elem (nixpkgs.lib.getName pkg) allowedUnfree;
+            inherit (self.nixosModules.unfree.nixpkgs) config;
           };
           # No laptop-only args here (`pkgs-stable`, `nix-zed-extensions`, ...):
           # headless modules must not reference them.
           extraSpecialArgs = {
             inherit
               self
-              allowedUnfree
               agenix
               os-secret
               ;

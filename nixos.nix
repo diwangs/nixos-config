@@ -13,7 +13,7 @@
 {
   imports = [
     # Strict subset: locale, user, shell, secret (incl. oo7), agenix, nix
-    # settings, unfree predicate, and the headless home-manager profile
+    # settings, and the headless home-manager profile
     ./nixos.headless.nix
 
     cua.nixosModules.cua-driver

@@ -2,9 +2,8 @@
 # the laptop: nixos.nix imports this file and adds the desktop on top.
 # Requires the home-manager NixOS module, loaded per host in flake.nix.
 {
-  lib,
+  config,
   agenix,
-  allowedUnfree,
   ...
 }:
 {
@@ -23,6 +22,9 @@
   # Shell + headless packages/agents; the laptop's home-manager.nix extends it
   home-manager.users.diwangs.imports = [ ./home-manager.headless.nix ];
 
+  # Keep the kernel output to avoid kernel build across garbage collections.
+  system.extraDependencies = [ config.boot.kernelPackages.kernel.out ];
+
   nix.settings.experimental-features = [
     "nix-command"
     "flakes"
@@ -39,8 +41,5 @@
     # (import ./package/overlay/codex/overlay.nix)
     # (import ./package/overlay/codex-acp/overlay.nix)
   ];
-  nixpkgs.config.allowUnfreePredicate =
-    pkg: builtins.elem (lib.getName pkg) allowedUnfree;
-
   security.apparmor.enable = true;
 }
