@@ -64,11 +64,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1795683098,
-        "narHash": "sha256-9bXJP7J4UCgnDtPRKNrmddN3W+862iN4Ag0epPx1Swo=",
+        "lastModified": 1796408176,
+        "narHash": "sha256-kg4kKOrHmhgukL4wvfobHMtdbD0bactr71dLNRVWHnc=",
         "owner": "zed-industries",
         "repo": "delta-nix",
-        "rev": "e68faf57e122be213f77d7f92e870638409ccbcc",
+        "rev": "1987ff8205c968594d51d27620ffebb344d587b8",
         "type": "github"
       },
       "original": {
@@ -187,12 +187,12 @@
         ]
       },
       "locked": {
-        "lastModified": 1795827905,
-        "narHash": "sha256-Udjs2j0EkvK+qGXKHRIQwXWRgzNBIl4oXSUktuOzbmQ=",
-        "rev": "5f5abf5eb8de62d954232f3797b5bf4505656b91",
-        "revCount": 7646,
+        "lastModified": 1796442876,
+        "narHash": "sha256-VjVgiw06w0p7noFCoSdJb61D+RtM8mHN+z3WCBzjlGA=",
+        "rev": "40c962e04f1b4b9cc9d3c2cbffd353671569e064",
+        "revCount": 7675,
         "type": "tarball",
-        "url": "https://api.flakehub.com/f/pinned/nix-community/home-manager/0.1.7646%2Brev-5f5abf5eb8de62d954232f3797b5bf4505656b91/01a21fb0-0af1-7782-91c3-1e332daa2458/source.tar.gz"
+        "url": "https://api.flakehub.com/f/pinned/nix-community/home-manager/0.1.7675%2Brev-40c962e04f1b4b9cc9d3c2cbffd353671569e064/01a24457-da6b-7bf0-a483-786f9c1d3871/source.tar.gz"
       },
       "original": {
         "type": "tarball",
@@ -268,11 +268,11 @@
         "rust-overlay": "rust-overlay_2"
       },
       "locked": {
-        "lastModified": 1795526505,
-        "narHash": "sha256-g+C/is+XexDvy1BwbvYgo5hMr+pSrN0q09EU/TLbB8o=",
+        "lastModified": 1796470377,
+        "narHash": "sha256-h6K6OW9odRtTEHyb1P4GGKsoHp0yY+8XFaLd3C4Hb90=",
         "owner": "DuskSystems",
         "repo": "nix-zed-extensions",
-        "rev": "0ca9e9c917b649b074080fec0247c00ee77dd3cd",
+        "rev": "32545a259f5428f7c4a73d65482a4082f72f9944",
         "type": "github"
       },
       "original": {
@@ -297,12 +297,12 @@
     },
     "nixpkgs": {
       "locked": {
-        "lastModified": 1795911899,
-        "narHash": "sha256-OKvZpNQnLc24N/vuklyiHDYmFT4ZQRb5b3Rovh1/Hkg=",
-        "rev": "e713fda5ec9fad59317d86214b1ee646a11896ea",
-        "revCount": 1132319,
+        "lastModified": 1796087880,
+        "narHash": "sha256-P2MPChVGraSc3Lt8RCUpTwu07reSinLxqmVV/rzq2io=",
+        "rev": "c555305170f8bdcc9d420912c04cdf3d6d61d08c",
+        "revCount": 1133805,
         "type": "tarball",
-        "url": "https://api.flakehub.com/f/pinned/NixOS/nixpkgs/0.1.1132319%2Brev-e713fda5ec9fad59317d86214b1ee646a11896ea/01a228f9-861a-7cc3-8ceb-c69d6573ece6/source.tar.gz"
+        "url": "https://api.flakehub.com/f/pinned/NixOS/nixpkgs/0.1.1133805%2Brev-c555305170f8bdcc9d420912c04cdf3d6d61d08c/01a23573-2b50-7ea0-a82e-dfd6fbc28342/source.tar.gz"
       },
       "original": {
         "type": "tarball",
@@ -311,16 +311,16 @@
     },
     "nixpkgs-stable": {
       "locked": {
-        "lastModified": 1795963614,
-        "narHash": "sha256-n1a5xx+EsopmJXtW7iCKm/ZdWxndx4FJT8ZFpGbvkXo=",
-        "rev": "9aa1957a97793db1ac0df0b9f6a9d1da286a24f9",
-        "revCount": 1019730,
+        "lastModified": 1796288735,
+        "narHash": "sha256-T8KUB70oTLD9fjeCP0yS2gNVD4FiVTParnFUtZy42oI=",
+        "rev": "dd3cfcafd3168dacca0c76edcb40f60247041ade",
+        "revCount": 1130475,
         "type": "tarball",
-        "url": "https://api.flakehub.com/f/pinned/NixOS/nixpkgs/0.2605.1019730%2Brev-9aa1957a97793db1ac0df0b9f6a9d1da286a24f9/01a22af5-e363-7c83-9e10-1b820ee2cf91/source.tar.gz"
+        "url": "https://api.flakehub.com/f/pinned/NixOS/nixpkgs/0.2611.1130475%2Brev-dd3cfcafd3168dacca0c76edcb40f60247041ade/01a23f8e-3fdd-7462-a727-7814ccbff615/source.tar.gz"
       },
       "original": {
         "type": "tarball",
-        "url": "https://flakehub.com/f/NixOS/nixpkgs/0.2605"
+        "url": "https://flakehub.com/f/NixOS/nixpkgs/0.2611"
       }
     },
     "os-secret": {
@@ -458,11 +458,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1788077403,
-        "narHash": "sha256-c20YZQKzQ27qC6Wh729fWRTpI7oV4+7Ur4icKssD4Wc=",
+        "lastModified": 1796256626,
+        "narHash": "sha256-/L4uvDrichl8boKZs0QaqdlSAeOezITK6Mhj8bAicAE=",
         "owner": "oxalica",
         "repo": "rust-overlay",
-        "rev": "89e26eeaafa88a2ede4778734acc794ff0299beb",
+        "rev": "65e6dc6424233dc80372f78d01e284978058c139",
         "type": "github"
       },
       "original": {
@@ -493,12 +493,12 @@
         ]
       },
       "locked": {
-        "lastModified": 1795894162,
-        "narHash": "sha256-gd/ELBtxxNGVD6f4pGBsQw3E/Yd6u0qfbZHT2E7NGvQ=",
-        "rev": "36bb2486e0426bb2b4bee60f62378aa45f8a74e2",
-        "revCount": 697,
+        "lastModified": 1796276933,
+        "narHash": "sha256-E2C564piKu5af5zZVZh2xQjz/eH45Dj8o8xRGfzT5L0=",
+        "rev": "6a8b297e5511e51b6da5b6c72de8ff85aba1dcaf",
+        "revCount": 699,
         "type": "tarball",
-        "url": "https://api.flakehub.com/f/pinned/numtide/treefmt-nix/0.1.697%2Brev-36bb2486e0426bb2b4bee60f62378aa45f8a74e2/01a225ce-8aa5-7700-a871-7e8c0c335637/source.tar.gz"
+        "url": "https://api.flakehub.com/f/pinned/numtide/treefmt-nix/0.1.699%2Brev-6a8b297e5511e51b6da5b6c72de8ff85aba1dcaf/01a23cfe-5591-7061-853f-2fa1f65dcf4e/source.tar.gz"
       },
       "original": {
         "type": "tarball",

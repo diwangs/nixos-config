@@ -1,30 +1,33 @@
-# =====================
-# seadrive-gui: pinned to stable + single-instance guard fix
-# =====================
-#
-# PINNED TO STABLE: unstable's seadrive-fuse is `broken` ("stuck on fuse2")
-# since fuse2 was removed from nixpkgs. 26.05 still builds it against fuse2, so
-# seadrive-gui (whose Qt wrapper puts that seadrive-fuse on PATH) is taken from
-# `pkgs-stable`. Its libfuse2 needs a setuid /run/wrappers/bin/fusermount, see
-# package/nixos.nix.
-#
-# BUG: the "already running" guard (src/main.cpp) counts processes whose
-# /proc/<pid>/exe basename is exactly "seadrive-gui". Under Nix, bin/seadrive-gui
-# is a wrapQtAppsHook script exec'ing bin/.seadrive-gui-wrapped, so the guard
-# never fires and a second launch starts. Each instance SIGKILLs every
-# `seadrive` daemon before spawning its own (src/daemon-mgr.cpp), so the two
-# GUIs kill and restart each other's daemon in a connect/disconnect loop.
-# Match the wrapped binary's name instead.
-#
-# Drop the pin once unstable's seadrive-fuse builds on fuse3; keep the guard
-# fix for as long as the package is wrapped.
-{ pkgs-stable }:
-final: _prev: {
-  seadrive-gui = pkgs-stable.seadrive-gui.overrideAttrs (old: {
+final: prev: {
+  # Drop this override once nixpkgs packages SeaDrive with FUSE 3.
+  seadrive-fuse =
+    (prev.seadrive-fuse.override { fuse = final.fuse3; }).overrideAttrs
+      (old: {
+        patches = (old.patches or [ ]) ++ [
+          # https://github.com/haiwen/seadrive-fuse/pull/30
+          (final.fetchurl {
+            url = "https://github.com/paolostivanin/seadrive-fuse/commit/3f51f134bc574ea04d02471740ab0cad2ff38ace.patch";
+            hash = "sha256-lmDl6XDVaL5Vy7SGhEYpDEwI2aX/4M5WXJhONuNZ9lU=";
+          })
+        ];
+        nativeBuildInputs = final.lib.remove final.fuse3 old.nativeBuildInputs;
+        buildInputs = old.buildInputs ++ [ final.fuse3 ];
+        meta = old.meta // {
+          broken = false;
+        };
+      });
+
+  seadrive-gui = prev.seadrive-gui.overrideAttrs (old: {
     postPatch = (old.postPatch or "") + ''
+      # Match the wrapped binary in the single-instance check so a second
+      # GUI launch cannot kill and restart the first instance's daemon.
       substituteInPlace src/main.cpp --replace-fail \
         'const char *appName = "seadrive-gui";' \
         'const char *appName = ".seadrive-gui-wrapped";'
+
+      substituteInPlace src/daemon-mgr.cpp src/seadrive-gui.cpp --replace-fail \
+        'QProcess::execute("fusermount",' \
+        'QProcess::execute("fusermount3",'
     '';
   });
 }

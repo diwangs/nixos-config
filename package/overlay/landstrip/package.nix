@@ -28,7 +28,7 @@
 }:
 
 let
-  version = "0.22.7";
+  version = "0.22.10";
 in
 rustPlatform.buildRustPackage {
   pname = "landstrip";
@@ -38,12 +38,12 @@ rustPlatform.buildRustPackage {
     owner = "landstrip";
     repo = "landstrip";
     tag = version;
-    hash = "sha256-yP4R1WBmhklpvEEo+DBfkFwZgSv82j4sEYCbW4i8O18=";
+    hash = "sha256-UMsKfwxKDHFbjpPkfiL7QnQosMvJgY1oZExdrdEm3L8=";
   };
 
   cargoRoot = "packages/landstrip";
   buildAndTestSubdir = "packages/landstrip";
-  cargoHash = "sha256-Ym7G5V9t+y1IOgbNYmdzpi0SjuhzRKFR2VH0b8b2kZE=";
+  cargoHash = "sha256-jtagvkOkuYOTvCp3sDTzBi7nBvYQSWXeD/KwUj8pevk=";
 
   nativeBuildInputs = [ pkg-config ];
   buildInputs = [ openssl ];

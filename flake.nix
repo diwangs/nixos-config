@@ -16,9 +16,8 @@
     };
 
     # NixOS official package source
-    # nixpkgs.url = "https://flakehub.com/f/NixOS/nixpkgs/=0.1.985613";
     nixpkgs.url = "https://flakehub.com/f/NixOS/nixpkgs/0.1";
-    nixpkgs-stable.url = "https://flakehub.com/f/NixOS/nixpkgs/0.2605"; # Latest stable
+    nixpkgs-stable.url = "https://flakehub.com/f/NixOS/nixpkgs/0.2611"; # Latest stable
 
     # Home manager
     home-manager = {
@@ -126,8 +125,6 @@
           "chatgpt-primary-runtime"
           "claude-code"
           "claude-desktop"
-          "claude-science"
-          "claude-science-unwrapped"
 
           # AppImages
           "trezor-suite"

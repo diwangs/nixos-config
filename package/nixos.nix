@@ -2,7 +2,6 @@
   config,
   lib,
   pkgs,
-  pkgs-stable,
   cua,
   ...
 }:
@@ -76,12 +75,5 @@ in
 
   programs.yubikey-manager.enable = true;
 
-  # fuse2 `fusermount` for SeaDrive (pkgs-stable). Unstable's programs.fuse
-  # only wraps fusermount3; stable libfuse2 looks in /run/wrappers/bin.
-  security.wrappers.fusermount = {
-    owner = "root";
-    group = "root";
-    setuid = true;
-    source = "${lib.getBin pkgs-stable.fuse2}/bin/fusermount";
-  };
+  programs.fuse.enable = true; # Provides the fusermount3 wrapper for SeaDrive.
 }

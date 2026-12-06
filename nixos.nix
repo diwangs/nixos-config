@@ -32,7 +32,7 @@
 
   nixpkgs.overlays = [
     (import ./package/overlay/kernel/kernel.nix args)
-    .linuxKernel_7_3_6_hardenedOverlay
+    .linuxKernel_7_3_7_hardenedOverlay
 
     # self.inputs.nix-vscode-extensions.overlays.default
     self.inputs.nix-zed-extensions.overlays.default
@@ -50,18 +50,11 @@
 
     (import ./package/overlay/key-rack/overlay.nix)
 
-    # SeaDrive GUI from pkgs-stable, with a single-instance guard fix. See
-    # package/overlay/seadrive-gui/overlay.nix.
-    (import ./package/overlay/seadrive-gui/overlay.nix {
-      inherit (args) pkgs-stable;
-    })
+    (import ./package/overlay/seadrive-gui/overlay.nix)
 
     # fwupd HSI: detect encrypted swapfile on btrfs-on-LUKS, see
     # package/overlay/fwupd/overlay.nix.
     (import ./package/overlay/fwupd/overlay.nix)
-
-    # Claude Science (prebuilt Bun binary), see package/overlay/claude-science.
-    (import ./package/overlay/claude-science/overlay.nix)
 
     # Claude Desktop (repackaged .deb) + app.asar patches. Dogfooding the
     # upstream nixpkgs draft packaging (PR #537215) as the real `claude-desktop`:
