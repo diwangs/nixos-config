@@ -46,6 +46,15 @@
 
     # Flatpak
     nix-flatpak.url = "https://flakehub.com/f/gmodena/nix-flatpak/*";
+    flakepak = {
+      url = "https://github.com/diwangs/flakepak/archive/refs/heads/main.tar.gz";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+    # Firefox add-ons (rycee's NUR set), installed into Zen via Flakepak
+    firefox-addons = {
+      url = "gitlab:rycee/nur-expressions?dir=pkgs/firefox-addons";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
 
     # nix-zed-extensions: Nix-built (not auto-downloaded) Zed extensions
     nix-zed-extensions = {
@@ -95,6 +104,8 @@
       disko,
       impermanence,
       nix-flatpak,
+      flakepak,
+      firefox-addons,
       nix-zed-extensions,
       delta-nix,
       hermes-agent,
@@ -117,18 +128,27 @@
       checks.${system} = {
         nixfmt = treefmtEval.config.build.check self;
       };
+      apps.${system}.update-flatpaks = flakepak.apps.${system}.update-flatpaks // {
+        meta.description = "Update the Flakepak application lock";
+      };
 
       nixosModules.unfree = {
         nixpkgs.config.allowUnfreePackages = [
-          "antigravity-cli"
+          # Agents
           "chatgpt"
           "chatgpt-primary-runtime"
           "claude-code"
           "claude-desktop"
+          "antigravity-cli"
 
           # AppImages
           "trezor-suite"
           "wootility"
+
+          # Flakepak
+          "com.spotify.Client"
+          "com.slack.Slack"
+          "us.zoom.Zoom"
         ];
       };
 
@@ -146,6 +166,8 @@
           inherit lanzaboote;
           inherit impermanence;
           inherit nixos-hardware;
+          inherit flakepak;
+          inherit firefox-addons;
           inherit nix-flatpak;
 
           pkgs-stable = import nixpkgs-stable {

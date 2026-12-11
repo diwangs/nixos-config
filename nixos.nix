@@ -8,6 +8,7 @@
   pkgs,
   cua,
   nix-flatpak,
+  flakepak,
   ...
 }@args:
 {
@@ -18,6 +19,7 @@
 
     cua.nixosModules.cua-driver
     nix-flatpak.nixosModules.nix-flatpak
+    flakepak.nixosModules.default
 
     ./aspect/audio.nix
     ./aspect/network.nix
@@ -177,6 +179,17 @@
         "org.freedesktop.secrets" = "none";
       };
     };
+  };
+
+  flakepak = {
+    enable = true;
+    # Enable named installation for cleaner co-existence with nix-flatpak
+    # TODO: natural for NixOS, but not HM. Decide on compatibility
+    installation = {
+      named.enable = true;
+      contentAddressed = true;
+    };
+    lockFile = ./flakepak.lock;
   };
 
   # Configure keymap in X11

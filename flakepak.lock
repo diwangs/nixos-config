@@ -1,0 +1,545 @@
+{
+  "applications": {
+    "app.zen_browser.zen": {
+      "fallback": {
+        "candidateRevision": "b759a241e69a",
+        "confidence": "subject-and-app-id",
+        "evidence": "ostree-commit-subject",
+        "manifest": "app.zen_browser.zen.yml",
+        "repository": "https://github.com/flathub/app.zen_browser.zen.git",
+        "revision": "b759a241e69a7f12cc3f127289416e4d730b0ade",
+        "treeHash": "sha256-oIqf0bex6H5OHironFHH2pkL/jaXc28b5srZJdSXXWo="
+      },
+      "primary": "app/app.zen_browser.zen/x86_64/stable",
+      "related": [
+        "runtime/app.zen_browser.zen.Locale/x86_64/stable",
+        "runtime/org.freedesktop.Platform.GL.default/x86_64/25.08",
+        "runtime/org.freedesktop.Platform.GL.default/x86_64/25.08-extra",
+        "runtime/org.freedesktop.Platform.Locale/x86_64/25.08",
+        "runtime/org.freedesktop.Platform.codecs-extra/x86_64/25.08-extra"
+      ],
+      "request": {
+        "branch": "stable",
+        "pin": {
+          "commit": null,
+          "version": null
+        },
+        "provider": "flathub"
+      },
+      "runtime": "runtime/org.freedesktop.Platform/x86_64/25.08"
+    },
+    "com.moonlight_stream.Moonlight": {
+      "fallback": {
+        "candidateRevision": "50797df452b4",
+        "confidence": "subject-and-app-id",
+        "evidence": "ostree-commit-subject",
+        "manifest": "com.moonlight_stream.Moonlight.json",
+        "repository": "https://github.com/flathub/com.moonlight_stream.Moonlight.git",
+        "revision": "50797df452b4044a8ee66371ab60b3be378bbfdc",
+        "treeHash": "sha256-hYphYuuO7GCRz1SdUwuFPwyKPYOlFVAN//EG/yhEKzo="
+      },
+      "primary": "app/com.moonlight_stream.Moonlight/x86_64/stable",
+      "related": [
+        "runtime/org.freedesktop.Platform.GL.default/x86_64/25.08",
+        "runtime/org.freedesktop.Platform.GL.default/x86_64/25.08-extra",
+        "runtime/org.freedesktop.Platform.codecs-extra/x86_64/25.08-extra",
+        "runtime/org.kde.KStyle.Adwaita/x86_64/6.11",
+        "runtime/org.kde.Platform.Locale/x86_64/6.11"
+      ],
+      "request": {
+        "branch": "stable",
+        "pin": {
+          "commit": null,
+          "version": null
+        },
+        "provider": "flathub"
+      },
+      "runtime": "runtime/org.kde.Platform/x86_64/6.11"
+    },
+    "com.slack.Slack": {
+      "primary": "app/com.slack.Slack/x86_64/stable",
+      "related": [
+        "runtime/org.freedesktop.Platform.GL.default/x86_64/25.08",
+        "runtime/org.freedesktop.Platform.GL.default/x86_64/25.08-extra",
+        "runtime/org.freedesktop.Platform.Locale/x86_64/25.08",
+        "runtime/org.freedesktop.Platform.codecs-extra/x86_64/25.08-extra"
+      ],
+      "request": {
+        "branch": "stable",
+        "pin": {
+          "commit": null,
+          "version": null
+        },
+        "provider": "flathub"
+      },
+      "runtime": "runtime/org.freedesktop.Platform/x86_64/25.08"
+    },
+    "com.spotify.Client": {
+      "primary": "app/com.spotify.Client/x86_64/stable",
+      "related": [
+        "runtime/org.freedesktop.Platform.GL.default/x86_64/25.08",
+        "runtime/org.freedesktop.Platform.GL.default/x86_64/25.08-extra",
+        "runtime/org.freedesktop.Platform.Locale/x86_64/25.08",
+        "runtime/org.freedesktop.Platform.codecs-extra/x86_64/25.08-extra"
+      ],
+      "request": {
+        "branch": "stable",
+        "pin": {
+          "commit": null,
+          "version": null
+        },
+        "provider": "flathub"
+      },
+      "runtime": "runtime/org.freedesktop.Platform/x86_64/25.08"
+    },
+    "in.cinny.Cinny": {
+      "fallback": {
+        "candidateRevision": "757f093f5b66",
+        "confidence": "unverified",
+        "evidence": "ostree-commit-subject",
+        "repository": "https://github.com/flathub/in.cinny.Cinny.git"
+      },
+      "primary": "app/in.cinny.Cinny/x86_64/stable",
+      "related": [
+        "runtime/org.freedesktop.Platform.GL.default/x86_64/26.08",
+        "runtime/org.freedesktop.Platform.GL.default/x86_64/26.08-extra",
+        "runtime/org.freedesktop.Platform.codecs-extra/x86_64/26.08-extra",
+        "runtime/org.gnome.Platform.Locale/x86_64/51"
+      ],
+      "request": {
+        "branch": "stable",
+        "pin": {
+          "commit": null,
+          "version": null
+        },
+        "provider": "flathub"
+      },
+      "runtime": "runtime/org.gnome.Platform/x86_64/51"
+    },
+    "io.github.celluloid_player.Celluloid": {
+      "fallback": {
+        "candidateRevision": "6cbe4f9dc548",
+        "confidence": "unverified",
+        "evidence": "ostree-commit-subject",
+        "repository": "https://github.com/flathub/io.github.celluloid_player.Celluloid.git"
+      },
+      "primary": "app/io.github.celluloid_player.Celluloid/x86_64/stable",
+      "related": [
+        "runtime/io.github.celluloid_player.Celluloid.Locale/x86_64/stable",
+        "runtime/org.freedesktop.Platform.GL.default/x86_64/26.08",
+        "runtime/org.freedesktop.Platform.GL.default/x86_64/26.08-extra",
+        "runtime/org.freedesktop.Platform.codecs-extra/x86_64/26.08-extra",
+        "runtime/org.gnome.Platform.Locale/x86_64/51"
+      ],
+      "request": {
+        "branch": "stable",
+        "pin": {
+          "commit": null,
+          "version": null
+        },
+        "provider": "flathub"
+      },
+      "runtime": "runtime/org.gnome.Platform/x86_64/51"
+    },
+    "io.github.kolunmi.Bazaar": {
+      "fallback": {
+        "candidateRevision": "e7f89ce5664b",
+        "confidence": "subject-and-app-id",
+        "evidence": "ostree-commit-subject",
+        "fetchSubmodules": true,
+        "manifest": "io.github.kolunmi.Bazaar.yaml",
+        "repository": "https://github.com/flathub/io.github.kolunmi.Bazaar.git",
+        "revision": "e7f89ce5664be86e0838ef47aa2459135f1a0062",
+        "treeHash": "sha256-O3ZcC80yI/Z8VQRV2KDncXmOdnSnao+ybWf/u9Avbo0="
+      },
+      "primary": "app/io.github.kolunmi.Bazaar/x86_64/stable",
+      "related": [
+        "runtime/io.github.kolunmi.Bazaar.Locale/x86_64/stable",
+        "runtime/org.freedesktop.Platform.GL.default/x86_64/26.08",
+        "runtime/org.freedesktop.Platform.GL.default/x86_64/26.08-extra",
+        "runtime/org.freedesktop.Platform.codecs-extra/x86_64/26.08-extra",
+        "runtime/org.gnome.Platform.Locale/x86_64/51"
+      ],
+      "request": {
+        "branch": "stable",
+        "pin": {
+          "commit": null,
+          "version": null
+        },
+        "provider": "flathub"
+      },
+      "runtime": "runtime/org.gnome.Platform/x86_64/51"
+    },
+    "org.gnome.Calculator": {
+      "fallback": {
+        "candidateRevision": "6d83df014422",
+        "confidence": "unverified",
+        "evidence": "ostree-commit-subject",
+        "repository": "https://github.com/flathub/org.gnome.Calculator.git"
+      },
+      "primary": "app/org.gnome.Calculator/x86_64/stable",
+      "related": [
+        "runtime/org.freedesktop.Platform.GL.default/x86_64/26.08",
+        "runtime/org.freedesktop.Platform.GL.default/x86_64/26.08-extra",
+        "runtime/org.freedesktop.Platform.codecs-extra/x86_64/26.08-extra",
+        "runtime/org.gnome.Calculator.Locale/x86_64/stable",
+        "runtime/org.gnome.Platform.Locale/x86_64/51"
+      ],
+      "request": {
+        "branch": "stable",
+        "pin": {
+          "commit": null,
+          "version": null
+        },
+        "provider": "flathub"
+      },
+      "runtime": "runtime/org.gnome.Platform/x86_64/51"
+    },
+    "org.gnome.Firmware": {
+      "fallback": {
+        "candidateRevision": "9684619e6e03",
+        "confidence": "subject-and-app-id",
+        "evidence": "ostree-commit-subject",
+        "manifest": "org.gnome.Firmware.json",
+        "repository": "https://github.com/flathub/org.gnome.Firmware.git",
+        "revision": "9684619e6e033751da8d326fbb990896dd86a74c",
+        "treeHash": "sha256-E6vCyFOtcOPVu/Nrjx7sqL8jGYrO68bGNoEPkpvu8fE="
+      },
+      "primary": "app/org.gnome.Firmware/x86_64/stable",
+      "related": [
+        "runtime/org.freedesktop.Platform.GL.default/x86_64/26.08",
+        "runtime/org.freedesktop.Platform.GL.default/x86_64/26.08-extra",
+        "runtime/org.freedesktop.Platform.codecs-extra/x86_64/26.08-extra",
+        "runtime/org.gnome.Firmware.Locale/x86_64/stable",
+        "runtime/org.gnome.Platform.Locale/x86_64/51"
+      ],
+      "request": {
+        "branch": "stable",
+        "pin": {
+          "commit": null,
+          "version": null
+        },
+        "provider": "flathub"
+      },
+      "runtime": "runtime/org.gnome.Platform/x86_64/51"
+    },
+    "org.signal.Signal": {
+      "fallback": {
+        "candidateRevision": "d3b3181c914a",
+        "confidence": "subject-and-app-id",
+        "evidence": "ostree-commit-subject",
+        "manifest": "org.signal.Signal.yaml",
+        "repository": "https://github.com/flathub/org.signal.Signal.git",
+        "revision": "d3b3181c914ae1c23612ddb85af1f3c93fe8acc8",
+        "treeHash": "sha256-W+kizKYVU9WpId3G37xFhTO4Ir55Ih/GvNo2Lh3dlFQ="
+      },
+      "primary": "app/org.signal.Signal/x86_64/stable",
+      "related": [
+        "runtime/org.freedesktop.Platform.GL.default/x86_64/26.08",
+        "runtime/org.freedesktop.Platform.GL.default/x86_64/26.08-extra",
+        "runtime/org.freedesktop.Platform.Locale/x86_64/26.08",
+        "runtime/org.freedesktop.Platform.amd.amf/x86_64/26.08",
+        "runtime/org.freedesktop.Platform.codecs-extra/x86_64/26.08-extra"
+      ],
+      "request": {
+        "branch": "stable",
+        "pin": {
+          "commit": null,
+          "version": null
+        },
+        "provider": "flathub"
+      },
+      "runtime": "runtime/org.freedesktop.Platform/x86_64/26.08"
+    },
+    "us.zoom.Zoom": {
+      "primary": "app/us.zoom.Zoom/x86_64/stable",
+      "related": [
+        "runtime/org.freedesktop.Platform.GL.default/x86_64/25.08",
+        "runtime/org.freedesktop.Platform.GL.default/x86_64/25.08-extra",
+        "runtime/org.freedesktop.Platform.Locale/x86_64/25.08",
+        "runtime/org.freedesktop.Platform.codecs-extra/x86_64/25.08-extra"
+      ],
+      "request": {
+        "branch": "stable",
+        "pin": {
+          "commit": null,
+          "version": null
+        },
+        "provider": "flathub"
+      },
+      "runtime": "runtime/org.freedesktop.Platform/x86_64/25.08"
+    }
+  },
+  "remote": {
+    "collectionId": "org.flathub.Stable",
+    "gpgKeySha256": "8bdc20abc4e19c0796460beb5bfe0e7aa4138716999e19c6f2dbdd78cc41aeaa",
+    "name": "flathub",
+    "url": "https://dl.flathub.org/repo/"
+  },
+  "revisions": {
+    "app/app.zen_browser.zen/x86_64/stable": {
+      "commit": "9405762f648ff691fb884391f2bc6084b3c5594dea9529d4b22874979e28477f",
+      "contentChecksum": "a01714210d89542c7d4b186a5035ced8022eb12f3447391f487171d75ba1a5be",
+      "metadata": {
+        "projectLicense": "MPL-2.0",
+        "version": "1.25.1b"
+      },
+      "narHash": "sha256-M5RiwLTiwCpJTQjSZgi5FMT2CA6DdoH8o+n7BgiENsI=",
+      "provider": "flathub"
+    },
+    "app/com.moonlight_stream.Moonlight/x86_64/stable": {
+      "commit": "3cb5303c4fd94ca0df3678c032dbc2c0d52f3a29970213ff6c52798d4456f402",
+      "contentChecksum": "6c702e5406eb733c933e0a1dd4b2ebbc86c8908840fa98706c6f72075c4f2ef3",
+      "metadata": {
+        "projectLicense": "GPL-3.0+",
+        "version": "6.2.0"
+      },
+      "narHash": "sha256-yz6Vali3DScqna3YJ3EYxN8p95CzaGm4O+oed6hEkNE=",
+      "provider": "flathub"
+    },
+    "app/com.slack.Slack/x86_64/stable": {
+      "commit": "68a211b985adcf958a4763e3110349ab373c53dd641d944cd77728f36a8a3961",
+      "contentChecksum": "57da0f38fd1c1df4202ac80878a3b16726bf0908faca58d91e30d875ef62b721",
+      "extraData": [
+        {
+          "downloadSize": 233066496,
+          "installedSize": 0,
+          "name": "slack.snap",
+          "sha256": "e36c2808f8742fc05dbe744978fb9bdd97dcd05f3ba08ae8e50e92b12e9950b0",
+          "url": "https://api.snapcraft.io/api/v1/snaps/download/JUJH91Ved74jd4ZgJCpzMBtYbPOzTlsD_271.snap"
+        }
+      ],
+      "metadata": {
+        "projectLicense": "LicenseRef-proprietary=https://slack.com/terms-of-service/user",
+        "version": "4.53.280"
+      },
+      "narHash": "sha256-S62o+XGf3kAp97u8UP1nY/chuBFR6RXak10J2k9aE84=",
+      "provider": "flathub"
+    },
+    "app/com.spotify.Client/x86_64/stable": {
+      "commit": "c220ff3a3fea1408ad4d5133d692eacaa1ac2399ff0d3a20a56c5292cd991f8d",
+      "contentChecksum": "36c368e30cefb6200a221c41e1877a15cf80b5b018f99e0f37182c22ef6e484c",
+      "extraData": [
+        {
+          "downloadSize": 150822912,
+          "installedSize": 0,
+          "name": "spotify.snap",
+          "sha256": "49646e71a4fa7fa3e61dbd1fbf31be77a0ac757ab0894dd022e2a77d77f60181",
+          "url": "https://api.snapcraft.io/api/v1/snaps/download/pOBIoZ2LrCB3rDohMxoYGnbN14EHOgD7_99.snap"
+        }
+      ],
+      "metadata": {
+        "projectLicense": "LicenseRef-proprietary=https://www.spotify.com/us/legal/end-user-agreement/",
+        "version": "1.2.95.453.g0eeebbed"
+      },
+      "narHash": "sha256-EUX2ddaZAJniY9NeabU58eF+2+gUvCOFz8Qf74/7wqY=",
+      "provider": "flathub"
+    },
+    "app/in.cinny.Cinny/x86_64/stable": {
+      "commit": "50ff80619e86620b3d9842b2f0a534d17a36c17c6568af8d3087e9cce37b6c5e",
+      "contentChecksum": "7b0cc819df8d42b64d5e868790add0be5781f819d618111b24364c3370233f78",
+      "metadata": {
+        "projectLicense": "AGPL-3.0-only",
+        "version": "5.0.2"
+      },
+      "narHash": "sha256-18rkwPPwa/uQZaYmkvsXPgNTJXlnKSXvrc22AbzQI1E=",
+      "provider": "flathub"
+    },
+    "app/io.github.celluloid_player.Celluloid/x86_64/stable": {
+      "commit": "d835cf412d9c18cf7cfc6681553e3b536ffa72faf29967923696b7baf09be07b",
+      "contentChecksum": "9458287cff3a9362e8d1c2cefb6466d3b73cb2d212df4e97057870f6800a8c55",
+      "metadata": {
+        "projectLicense": "GPL-3.0+",
+        "version": "0.30"
+      },
+      "narHash": "sha256-fje7Pio4Fwg/xXQl4vLlIYanxdb9E4efQBG3zsml/W4=",
+      "provider": "flathub"
+    },
+    "app/io.github.kolunmi.Bazaar/x86_64/stable": {
+      "commit": "f29cb8e49764f275e9f07e269f5b3010a086e3e5687107e9e23086f7246398e4",
+      "contentChecksum": "488f5f73d1dd07e903a57e60b16559a99bd438c058aed0307de3a99d157595ad",
+      "metadata": {
+        "projectLicense": "GPL-3.0-or-later",
+        "version": "0.10.1"
+      },
+      "narHash": "sha256-ldGl+iWuEvMtR4IamlVP1rme1s70LGeDIMAvw77OrTE=",
+      "provider": "flathub"
+    },
+    "app/org.gnome.Calculator/x86_64/stable": {
+      "commit": "00516a24d410ad62ed3e955fa5deb5af221ab6b181ed5549103f3670d10d2fca",
+      "contentChecksum": "6282dddbb4b131887862c029a9f20f5f0e45a3cf587de491a9be64ae676ff418",
+      "metadata": {
+        "projectLicense": "GPL-3.0-or-later",
+        "version": "51.1"
+      },
+      "narHash": "sha256-fw3N8o0hfQNCrhWt7IDB3px+npGhrlGGwMbiHL5IES0=",
+      "provider": "flathub"
+    },
+    "app/org.gnome.Firmware/x86_64/stable": {
+      "commit": "2abddff163d32c44edabbed27d3042439ee7a16887886dbf2c04ae0e23536523",
+      "contentChecksum": "104a07c653df1c35257301522bb08ad32e1127c3cae7c9c5bb232367ca8527bd",
+      "metadata": {
+        "projectLicense": "GPL-2.0+",
+        "version": "49.0"
+      },
+      "narHash": "sha256-Rj1bWn1YXjf3egOhCanhY9YnBZzxiorkWXV7+uT9A88=",
+      "provider": "flathub"
+    },
+    "app/org.signal.Signal/x86_64/stable": {
+      "commit": "d469e1ccbfbb932bd86557de80273d08fb9ff1211ba164d2f1564779bfddaec9",
+      "contentChecksum": "a862a767f52006ec75fbc77e33913585b52581021bae88e7e4b16b0a270fee9c",
+      "metadata": {
+        "projectLicense": "AGPL-3.0-only",
+        "version": "8.37.0"
+      },
+      "narHash": "sha256-Wm6+WTrvVpjn7T4Ft5qEU3BSuVRWsckpI9HNjarvbWQ=",
+      "provider": "flathub"
+    },
+    "app/us.zoom.Zoom/x86_64/stable": {
+      "commit": "1e8d53b00f4c54db50364e0914bbf94bf7110f1547bd67b27f22e877929c6757",
+      "contentChecksum": "a1d688948edecd350e2a3322bd5df7d13da8e768a964b25d094cabc32604abf4",
+      "extraData": [
+        {
+          "downloadSize": 304603312,
+          "installedSize": 0,
+          "name": "zoom.tar.xz",
+          "sha256": "257ba8c65a92b12fd82a90a73da7859e48c3365ef71f74abb84361f087525f30",
+          "url": "https://cdn.zoom.us/prod/7.2.5.6661/zoom_x86_64.tar.xz"
+        }
+      ],
+      "metadata": {
+        "projectLicense": "LicenseRef-proprietary",
+        "version": "7.2.5.6661"
+      },
+      "narHash": "sha256-rBcaHnA20XCDCjQ+SGpN8VwR1KsZaHxlxy6mttEYoog=",
+      "provider": "flathub"
+    },
+    "runtime/app.zen_browser.zen.Locale/x86_64/stable": {
+      "commit": "db7a90eaf2de128d5a1ea55a18cc634021b3c6a4ff4b5ce94cec638a31974d7b",
+      "contentChecksum": "1110d5243d5b56398e159f0449fde71ed74c2e18c10a40fe281d9f2391b5b368",
+      "narHash": "sha256-VebMN+BdDCIftGL+WAr41ZRcVZTW0PtSeXzsrJqQ7HM=",
+      "provider": "flathub"
+    },
+    "runtime/io.github.celluloid_player.Celluloid.Locale/x86_64/stable": {
+      "commit": "6d2a6b2dda8473418dd9b36e4f50953838c7d922c1d93f11070087ddde94d5f4",
+      "contentChecksum": "45614ee29a14b6d734b642a8bba08f767c5f6b9f697496711c46730537c252d3",
+      "narHash": "sha256-/FLLOHGRH41trdW6GVMmCnh4mkETbnBQCd4A44Y5WY4=",
+      "provider": "flathub"
+    },
+    "runtime/io.github.kolunmi.Bazaar.Locale/x86_64/stable": {
+      "commit": "5553f6848e5a8611d9af484b04f985bd86295dfabb695e7b6a3df04bdb20c53a",
+      "contentChecksum": "2abde9431f573b8a560046eae730ea01db78d988c7739db011428c3d97dcd8c8",
+      "narHash": "sha256-1Fa+fHO1Gv0smKFYRNspPE9Pqj6Hp3yfy5ORDUA27/k=",
+      "provider": "flathub"
+    },
+    "runtime/org.freedesktop.Platform.GL.default/x86_64/25.08": {
+      "commit": "faea141e54b9c74e75d571e3b001d6a80f2b6757221fd8f29b937ff2486ee2b9",
+      "contentChecksum": "55e8ecac2586c420a6e1c88100012da294a2346321135c8699dce1a4d52c1b58",
+      "narHash": "sha256-182UD64VJYw44nEpLsgnjVqECy8E8y1kye3a/vwutRQ=",
+      "provider": "flathub"
+    },
+    "runtime/org.freedesktop.Platform.GL.default/x86_64/25.08-extra": {
+      "commit": "ea550d0bdbaa416e3b9dbd51a55f5f73612e7c3fe9b1d3733791ed4004f3020b",
+      "contentChecksum": "f328ad9c77ab324a7af16f2483f2384139b8e149e4aef0107c8bc32890be7fc2",
+      "narHash": "sha256-CsxT0ghCdK85bwMtOrnaHqZqLG24W2/GsMptzrlrWl0=",
+      "provider": "flathub"
+    },
+    "runtime/org.freedesktop.Platform.GL.default/x86_64/26.08": {
+      "commit": "6e13eeacd3ed93efc87c7650b7eceae608b0cf9b755508f93fa855604c0e50f1",
+      "contentChecksum": "854f5ebeaceaf0b92616a2e1b79777aa6da6791b5c0ab2300a4bb9cc3f4a1859",
+      "narHash": "sha256-LlfjxJ04sRg1btBo/eT62p3kL2hNKdrw5Uidv+F/PaM=",
+      "provider": "flathub"
+    },
+    "runtime/org.freedesktop.Platform.GL.default/x86_64/26.08-extra": {
+      "commit": "1e76ee77484e8429c4324539f9994133cd1adee577534193e85ebf5055f3242f",
+      "contentChecksum": "638769b910c9fd3caece0c47b5add4fa91dc9310fcc8a670b3253f2b0bd5f4b0",
+      "narHash": "sha256-4QC9WYoumqdW2sAG4Xf6tvacqLF6uZGkED9c+3GX9Lg=",
+      "provider": "flathub"
+    },
+    "runtime/org.freedesktop.Platform.Locale/x86_64/25.08": {
+      "commit": "2c242953ed891c402f6443e122bb210d2fcc0202083ab53e3db36c19f29f8cc4",
+      "contentChecksum": "b61933842d82fcc584c2bab112d9a870c671cd956f10a149af75deb6562dff63",
+      "narHash": "sha256-pBhcIdad/C1nCA8hZ3E92xpvUFK38NdpMdqezkBDOe4=",
+      "provider": "flathub"
+    },
+    "runtime/org.freedesktop.Platform.Locale/x86_64/26.08": {
+      "commit": "557338797c901f501857b534e7b6433289e1183535e2280726acf4557693098c",
+      "contentChecksum": "7a5e624ccb16dd90b830f60d18bd9612dda28db4ca73f1d966db477e74427569",
+      "narHash": "sha256-87dZctciudGhG+g3N2UGYNamrXpnNxolcgH0uinRpIY=",
+      "provider": "flathub"
+    },
+    "runtime/org.freedesktop.Platform.amd.amf/x86_64/26.08": {
+      "commit": "795f3ee9b5658ab88a387ac1695fe9da3e14440f9af011816d9588510771e34f",
+      "contentChecksum": "351eead86dfd854b06da4af34a5fd3138a314dfc63c3ef61d9ab93fc6ae5cdce",
+      "narHash": "sha256-bIEQYfM9gH7i0Kw2teOpTPpY8dRM30uPPRd6ZHUr//I=",
+      "provider": "flathub"
+    },
+    "runtime/org.freedesktop.Platform.codecs-extra/x86_64/25.08-extra": {
+      "commit": "3bf3b955b0227dc63cc89d9b450a03559cf0700b6e04eeb08964d39642dc58ad",
+      "contentChecksum": "ed359e6428f179ecbcfb09bb27cbd5d77dd7c1cf14c4655c03bdcac54b777dd7",
+      "narHash": "sha256-iO/qFskL5eWQkkVr4wxw25Sw5mwp7Nf159BHxaTd3Q4=",
+      "provider": "flathub"
+    },
+    "runtime/org.freedesktop.Platform.codecs-extra/x86_64/26.08-extra": {
+      "commit": "489bb3dc0967e14c50213a9b64724fa2ff16e41a592af1191e779979257e8db2",
+      "contentChecksum": "cf8b311f20655363cd8dbaf14f6b9cec447e5a6e8dbf9148303856aa1ed0510e",
+      "narHash": "sha256-pEQqk5cvc1bVWImpV7VMR0n2Egixb2QBBNaER83LL+8=",
+      "provider": "flathub"
+    },
+    "runtime/org.freedesktop.Platform/x86_64/25.08": {
+      "commit": "d7954c51f78a8b34e20a4d01942bd7b4881982cb5563371b3cec9c9b4134ebef",
+      "contentChecksum": "4767f16bd35af475c6aad12293a897f0749d474428769fd3d861b156e5bc5178",
+      "narHash": "sha256-5pYcuWRrl7GOPkFRLKTy2CcvdfTSgEfatqFfYcdJWJo=",
+      "provider": "flathub"
+    },
+    "runtime/org.freedesktop.Platform/x86_64/26.08": {
+      "commit": "55c0997eecae4eeeb6701b6f95c830388eee17280bb4d9e48f5e50368200188b",
+      "contentChecksum": "c324450eeed47b1ee6d5584182fe283783abcbbcc13ced543afdc237f7654356",
+      "narHash": "sha256-eGqI6EAbLCct9Rx7pgcVoPavJMNnKU5kSKmgSoyRxdc=",
+      "provider": "flathub"
+    },
+    "runtime/org.gnome.Calculator.Locale/x86_64/stable": {
+      "commit": "c96db504f5fafa32330402cb4dbe5d2ae137acb9cbe663ecaa0ef59b85ac97b9",
+      "contentChecksum": "f7f65dd48d1f1947c186d333db03459026b83058349413da514f03f063f98a3c",
+      "narHash": "sha256-QLnHNDizXOTDJ1W1VrCHpBIAnqh3QwsY5LmZUqkHn6Q=",
+      "provider": "flathub"
+    },
+    "runtime/org.gnome.Firmware.Locale/x86_64/stable": {
+      "commit": "9ddcd8aac03511f33e44d8a7c229c5ecc6b3645677e38cfd5f17122ff0afd9a2",
+      "contentChecksum": "be7188b327130db68534056a657e492f0a1ed2c317c5a8c366ffeb2b55bee44b",
+      "narHash": "sha256-jbJEKpQ/OyDquJr7NwC16DgRti3zsU38HO2whBrzYDc=",
+      "provider": "flathub"
+    },
+    "runtime/org.gnome.Platform.Locale/x86_64/51": {
+      "commit": "389e50fbdf5c0b5751e85dbe5dd4fec616b86783363f8405f24b0ec83d470bfa",
+      "contentChecksum": "5508e0ff027cadfa22b55b2483d2261b27f7ca4e59602c9bb57a053dbda89c0e",
+      "narHash": "sha256-v4uz1IpT0pw+zpunQ1tq3NEXHOyE7j5BYC/+M2fnX7Y=",
+      "provider": "flathub"
+    },
+    "runtime/org.gnome.Platform/x86_64/51": {
+      "commit": "8a9da6c33712e25ca19b00950ae08398bdee6c15a9877caf8090679682cd3817",
+      "contentChecksum": "f14e115b58d0415a36dbbc5b0be751dac7b04f3be6012b0470f30d3a71f9d039",
+      "narHash": "sha256-XA/Vp5Puu6Xc8HR7kEs8AC7KFalStwBTKNU5Zr33u70=",
+      "provider": "flathub"
+    },
+    "runtime/org.kde.KStyle.Adwaita/x86_64/6.11": {
+      "commit": "bcdc2b041b36c8d3215ba9577175a4804ea5a6d0f90ee07a3b0878792db1d4c1",
+      "contentChecksum": "36e104e352c7bc8f82366522ca0850788b45fcfd07bac75b332b1d199fd7f972",
+      "narHash": "sha256-5dp3Qyjpbs+lquSgdV9zGdgXtHdaMxIt5zRFwDl5gSI=",
+      "provider": "flathub"
+    },
+    "runtime/org.kde.Platform.Locale/x86_64/6.11": {
+      "commit": "b8bf5b5bf2c90301a7067862a74daee53682e8cb25b64a1106ec92645b55290a",
+      "contentChecksum": "c290f927271446f8565f0d3c4dfee27d08a705641159a9298a2ea307364eae6e",
+      "narHash": "sha256-AQONzZ03jGeY2bAicilyFiWBXoxPKGfrDB2INvD6K2c=",
+      "provider": "flathub"
+    },
+    "runtime/org.kde.Platform/x86_64/6.11": {
+      "commit": "2c059c881e5059ea801dc963cc970b83d775de03b98e9f570b31790e1f92ab5d",
+      "contentChecksum": "c0026e34504460dfed0f3bf2c27a51809bf995353c77d7f0e400b0f07f5e9cbf",
+      "narHash": "sha256-VITnoyfI0hf2KkYRtk0mKYDyj7vRwPGXUZwpZKzLLtk=",
+      "provider": "flathub"
+    }
+  },
+  "schemaVersion": 1
+}

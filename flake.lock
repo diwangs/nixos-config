@@ -97,6 +97,28 @@
         "type": "github"
       }
     },
+    "firefox-addons": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "dir": "pkgs/firefox-addons",
+        "lastModified": 1796702573,
+        "narHash": "sha256-jBRawOV6IFUgUfutWDzXuW8JSiSZTHPwAndRYkhDM5g=",
+        "owner": "rycee",
+        "repo": "nur-expressions",
+        "rev": "358306efa2fa10186c98a41d1bfe9ceeb8b1f4a5",
+        "type": "gitlab"
+      },
+      "original": {
+        "dir": "pkgs/firefox-addons",
+        "owner": "rycee",
+        "repo": "nur-expressions",
+        "type": "gitlab"
+      }
+    },
     "flake-compat": {
       "flake": false,
       "locked": {
@@ -150,6 +172,23 @@
         "owner": "numtide",
         "repo": "flake-utils",
         "type": "github"
+      }
+    },
+    "flakepak": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1797020175,
+        "narHash": "sha256-1ir4Fn6sIzcmp02gLTypgcWryJBnhE7YuI3SBrfPUlk=",
+        "type": "tarball",
+        "url": "https://github.com/diwangs/flakepak/archive/refs/heads/main.tar.gz"
+      },
+      "original": {
+        "type": "tarball",
+        "url": "https://github.com/diwangs/flakepak/archive/refs/heads/main.tar.gz"
       }
     },
     "hermes-agent": {
@@ -416,6 +455,8 @@
         "cua": "cua",
         "delta-nix": "delta-nix",
         "disko": "disko",
+        "firefox-addons": "firefox-addons",
+        "flakepak": "flakepak",
         "hermes-agent": "hermes-agent",
         "home-manager": "home-manager",
         "impermanence": "impermanence",

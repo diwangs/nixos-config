@@ -25,14 +25,16 @@
   # Keep the kernel output to avoid kernel build across garbage collections.
   system.extraDependencies = [ config.boot.kernelPackages.kernel.out ];
 
-  nix.settings.experimental-features = [
-    "nix-command"
-    "flakes"
-  ];
-  # Skip the global registry download; nixosSystem already pins `nixpkgs` in
-  # the system registry. Also avoids Nix's PID-named temp symlink in
-  # ~/.cache/nix colliding with stale ones under the agent PID namespace.
-  nix.settings.flake-registry = "";
+  nix.settings = {
+    experimental-features = [
+      "nix-command"
+      "flakes"
+      "ca-derivations" # For Flakepak
+    ];
+    flake-registry = ""; # Skip the global registry download;
+    auto-optimise-store = true;
+  };
+
   nixpkgs.overlays = [
     (import ./package/overlay/landstrip/overlay.nix)
     # oo7 → git main (aws-vault content type + portal token fixes). See
